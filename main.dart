@@ -11,10 +11,10 @@ class Student {
     final avg = average;
     final status = avg >= 40 ? 'PASS' : 'FAIL';
 
-    print('Name   : $name');
-    print('Marks  : $marks');
-    print('Average: ${avg.toStringAsFixed(2)}');
-    print('Status : $status');
+    log('Name   : $name');
+    log('Marks  : $marks');
+    log('Average: ${avg.toStringAsFixed(2)}');
+    log('Status : $status');
   }
 }
 
