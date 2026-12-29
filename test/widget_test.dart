@@ -1,31 +1,26 @@
-```yaml
-name: Flutter CI
+```dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:my_application/main.dart';
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+void main() {
+  testWidgets('Mini To-Do app smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(const TodoApp());
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+    expect(find.text('Mini To-Do List'), findsOneWidget);
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+    expect(find.text('Dart basics seekhna'), findsOneWidget);
+    expect(find.text('First Flutter app banana'), findsOneWidget);
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
+    await tester.enterText(
+      find.byType(TextField),
+      'Learn GitHub',
+    );
 
-      - name: Install dependencies
-        run: flutter pub get
+    await tester.tap(find.text('Add'));
+    await tester.pump();
 
-      - name: Analyze code
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
+    expect(find.text('Learn GitHub'), findsOneWidget);
+  });
+}
 ```
