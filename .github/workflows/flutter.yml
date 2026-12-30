@@ -1,17 +1,30 @@
-steps:
-  - name: Checkout code
-    uses: actions/checkout@v6
+name: Flutter CI
 
-  - name: Setup Flutter
-    uses: subosito/flutter-action@v2
-    with:
-      channel: stable
+on:
+  push:
+    branches: [main]
 
-  - name: Install dependencies
-    run: flutter pub get
+  pull_request:
+    branches: [main]
 
-  - name: Analyze code
-    run: flutter analyze
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-  - name: Run tests
-    run: flutter test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
