@@ -1,9 +1,8 @@
-name: Flutter CI
+name: Flutter CI/CD
 
 on:
   push:
     branches: [main]
-
   pull_request:
     branches: [main]
 
@@ -28,3 +27,12 @@ jobs:
 
       - name: Run tests
         run: flutter test
+
+      - name: Build Android APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: todo-app-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
