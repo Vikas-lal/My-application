@@ -1,31 +1,17 @@
-```yaml
-name: Flutter CI
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v6
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  - name: Setup Flutter
+    uses: subosito/flutter-action@v2
+    with:
+      channel: stable
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
+  - name: Install dependencies
+    run: flutter pub get
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+  - name: Analyze code
+    run: flutter analyze
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Analyze code
-        run: flutter analyze
-
-      - name: Run tests
-        run: flutter test
-```
+  - name: Run tests
+    run: flutter test
