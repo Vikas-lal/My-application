@@ -1,4 +1,3 @@
-```dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:my_application/main.dart';
@@ -23,4 +22,3 @@ void main() {
     expect(find.text('Learn GitHub'), findsOneWidget);
   });
 }
-```
